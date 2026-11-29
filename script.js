@@ -35,18 +35,33 @@ categoryButtons.forEach(button => {
 });
 
 
-// Form kontak membuka WhatsApp dengan isi pesan yang sudah disiapkan.
+
+// Form kontak membuka WhatsApp dengan isi pesan.
 const contactForm = document.getElementById("contactForm");
+
 if (contactForm) {
-  contactForm.addEventListener("submit", event => {
+  contactForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    const nomorWhatsApp = "6288213437787"; // GANTI dengan nomor WhatsApp bisnis.
+
+    // Nomor WhatsApp Solatip
+    const nomorWhatsApp = "6287842082890";
+
+    // Mengambil data dari form
     const nama = document.getElementById("nama").value.trim();
-    const email = document.getElementById("email").value.trim();
     const subjek = document.getElementById("subjek").value.trim();
     const pesan = document.getElementById("pesan").value.trim();
 
-    const text = `Halo Solatip!%0A%0ANama: ${encodeURIComponent(nama)}%0AEmail: ${encodeURIComponent(email)}%0ASubjek: ${encodeURIComponent(subjek)}%0APesan: ${encodeURIComponent(pesan)}`;
-    window.open(`https://wa.me/${nomorWhatsApp}?text=${text}`, "_blank");
+    // Membuat isi pesan
+    const text = `Halo Solatip!
+
+    Nama: ${nama}
+    Subjek: ${subjek}
+    Pesan: ${pesan}`;
+
+    // Mengubah pesan menjadi format URL
+    const url = `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(text)}`;
+
+    // Membuka WhatsApp
+    window.open(url, "_blank");
   });
 }
